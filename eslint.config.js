@@ -39,11 +39,18 @@ module.exports = [
     },
   },
   {
-    files: ["spec/**", "**/*-spec.js"],
+    files: ["spec/helpers/**", "test/integration/**"],
     languageOptions: {
       globals: {
-        ...globals.jasmine,
+        // Helpers provided by the Lumine test window.
         conditionPromise: "readonly",
+        emitterEventPromise: "readonly",
+        flushMicrotasks: "readonly",
+        timeoutPromise: "readonly",
+        waitForFrames: "readonly",
+        runGrammarTests: "readonly",
+        runFoldsTests: "readonly",
+        normalizeTreeSitterTextData: "readonly",
       },
     },
     rules: {
